@@ -9,3 +9,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: python3 -m unittest -v
+      - run: python3 -m calibration fit examples/tune.csv curve.json
+      - run: python3 -m calibration audit curve.json examples/later.csv --plot examples/reliability.svg
+      - run: git diff --exit-code examples
