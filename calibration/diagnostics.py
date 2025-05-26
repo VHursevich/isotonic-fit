@@ -1,3 +1,4 @@
+from bisect import bisect_right
 from math import sqrt
 
 
@@ -16,11 +17,12 @@ def diagnostic(rows, bins=10):
     if not 2 <= bins <= 100:
         raise ValueError("use 2 to 100 bins")
     data = [[0, 0, 0.0] for _ in range(bins)]
+    edges = [i / bins for i in range(1, bins)]
     brier = 0
     for p, y, count in rows:
         if not 0 <= p <= 1 or y not in (0, 1) or type(count) is not int or count < 1:
             raise ValueError("expected probabilities and binary labels")
-        b = data[min(bins - 1, int(p * bins))]
+        b = data[bisect_right(edges, p)]
         b[0] += count
         b[1] += y * count
         b[2] += p * count

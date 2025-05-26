@@ -64,3 +64,9 @@ class Curves(unittest.TestCase):
         out = compare(model, [(0.05, 1, 1), (0.95, 0, 1)])
         self.assertGreater(out["after"]["brier"], out["before"]["brier"])
         self.assertEqual(out["outside"], 2)
+
+
+class BinEdges(unittest.TestCase):
+    def test_decimal_boundary(self):
+        result = diagnostic([(0.57, 0, 1), (0.58, 1, 1)], 50)
+        self.assertAlmostEqual(result["ece"], 0.495)
